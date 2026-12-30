@@ -17,7 +17,6 @@ class LeaveStatusUpdate(BaseModel):
     
     
 class LeaveRequest(BaseModel):
-    emp_id:str 
     from_date: date
     to_date: date
     reason: str
@@ -31,6 +30,7 @@ def check_status(self):
     
     
 class Leave(LeaveRequest):
+    emp_id:str 
     leave_id: str = Field(default_factory=lambda:str(uuid4()))
     status:LeaveStatus =  LeaveStatus.PENDING
     created_at: datetime = Field(default_factory = lambda:datetime.now(timezone.utc))

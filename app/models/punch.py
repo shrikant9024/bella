@@ -16,11 +16,11 @@ class PunchEvent(BaseModel):
     
 
 class PunchRequest(BaseModel):
-    emp_id: str
     emp_name: str
     punch_type : PunchType
     
 class PunchResponse(BaseModel):
+    emp_id: str
     event_id: str
     punch_type: PunchType
     punch_time: int

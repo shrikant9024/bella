@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 
 
 from app.database.punch import PunchRepository
+from app.core.auth import Depends
 from app.models.punch import PunchEvent, PunchRequest, PunchType
 from app.core.exceptions import Conflict
 from app.clients.redis_client import r
@@ -22,11 +23,11 @@ class PunchController:
         return punches
 
     @classmethod
-    def create_punch(cls, request: PunchRequest) -> dict:
+    def create_punch(cls,emp_id:str, request: PunchRequest) -> dict:
         
 
 
-        event = PunchEvent(**request.model_dump())
+        event = PunchEvent(emp_id=emp_id,**request.model_dump())
         today = datetime.now(IST).date()
         punches = cls.get_day_punch(event.emp_id,today)
         last_punch  = punches[-1] if punches else None

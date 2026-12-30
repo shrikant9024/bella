@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     mongo_db_name : str
     log_level:str="INFO"
     redis_port : str
+    jwt_secret : str 
     
     
     

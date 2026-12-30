@@ -18,4 +18,14 @@ class Conflict(AppError):
     status_code=409
     
     
+class Unauthorized(AppError):
+    status_code= 401
+    
+class Forbidden(AppError):
+    status_code = 403
+    
+    
+
+    
+    
     
